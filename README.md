@@ -4,7 +4,7 @@ Version 3.0 — a portable, privacy-conscious framework for running a structured
 
 ## Quick start
 
-1. Read [START_HERE.md](START_HERE.md) (the PDF edition is pending manual upload).
+1. Read [START_HERE.md](START_HERE.md) (PDF version also availble).
 2. Create a private ChatGPT project and paste [Project_Instructions.txt](Project_Instructions.txt) into its instructions.
 3. Copy [Candidate_Profile.md](Candidate_Profile.md) into a private workspace and complete it there. Establish approved career evidence and resume masters.
 4. Configure a private tracker using [Tracker_Setup.md](Tracker_Setup.md) and the 12 blank CSV templates in `Tracker_CSV/`.
