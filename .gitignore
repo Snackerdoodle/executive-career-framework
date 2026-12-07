@@ -1,0 +1,19 @@
+# Keep all personal working data outside the repository.
+private/
+workspace/
+data/
+exports/
+backups/
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+*token*.json
+interview-notes*.json
+*.docx
+*.xlsx
+*.pdf
+!docs/Onboarding_Guide.pdf
+.DS_Store
+__pycache__/
