@@ -1,46 +1,32 @@
-# Executive Career & Opportunity Development System
+# Executive Career & Opportunity Development Framework
 
-Version 3.0 — a portable, privacy-conscious framework for running a structured career search with ChatGPT. Designed for executive and technical leadership, adaptable to other professions.
+**v3.1.1** is a portable setup kit for running an evidence-based executive or technical leadership search in a private ChatGPT Project. The workflows support cybersecurity leadership and can be adapted to other professions.
 
-## Quick start
+## Download and onboard
 
-1. Read [START_HERE.md](START_HERE.md) (PDF version also availble).
-2. Create a private ChatGPT project and paste [Project_Instructions.txt](Project_Instructions.txt) into its instructions.
-3. Copy [Candidate_Profile.md](Candidate_Profile.md) into a private workspace and complete it there. Establish approved career evidence and resume masters.
-4. Configure a private tracker using [Tracker_Setup.md](Tracker_Setup.md) and the 12 blank CSV templates in `Tracker_CSV/`.
-5. Follow the [Operating Playbook](Operating_Playbook.md) and optionally configure [automation recipes](Automation_Prompts.md).
-6. Open [Interview_Capture.html](Interview_Capture.html) locally in a browser for typed notes or transcript import and JSON export.
+1. Download the [ZIP of main](https://github.com/Snackerdoodle/executive-career-framework/archive/refs/heads/main.zip) or clone the repository. Read [START_HERE.md](START_HERE.md) for the current setup and acceptance checklist.
+2. Create a private Project. Paste [Project_Instructions.txt](Project_Instructions.txt) into its settings and add the [Operating Playbook](Operating_Playbook.md) to Project Sources.
+3. Complete a private copy of [Candidate_Profile.md](Candidate_Profile.md). Add approved evidence, resume masters, and writing preferences to that project.
+4. Set up a private tracker with the [blank CSV templates](Tracker_CSV/) and [tracker setup and migration guide](Tracker_Setup.md). Work manually or connect your own authorized services.
+5. Open [Interview_Capture.html](Interview_Capture.html) locally for typed notes, optional text transcript import, and JSON export. Review JSON privately before sharing it with your project.
+6. If scheduling is available, configure the [automation recipes](Automation_Prompts.md) individually. Start read-only.
 
-## Architecture
+## Changes since v3.0
 
-```mermaid
-flowchart TD
- A[Career evidence and approved resume masters] --> B[Opportunity discovery]
- A --> C[Relationship development]
- A --> D[Employer intelligence]
- B --> E[Eligibility and qualification scoring]
- C --> E
- D --> E
- E --> F[Application and interview preparation]
- F --> G[Verified recruitment events and private tracker]
- G --> H[Weekly performance review]
- H --> B
- H --> C
- H --> D
-```
+| Area | v3.1.1 capability |
+| --- | --- |
+| Project setup | Short project instructions route work to nine modules in persistent Project Sources. A fresh-chat check verifies retrieval. |
+| Evidence and applications | Track evidence provenance, ownership and measurement. Keep separate leadership resume masters and versioned submissions. Assess eligibility, qualification, competitive fit and strategic alignment separately. |
+| Relationships and search | Privately import authorized professional contacts, verify identity and introduction paths, apply exclusions, and score only when the six dimensions are supported. The configurable 40/40/20 effort split remains a starting point. |
+| Employer and people research | Build dated employer and hiring-mandate dossiers, recruiter and interviewer profiles, and evidence-linked follow-ups. |
+| Interviews | Link a story bank to verified evidence, prepare for each participant and stage, capture actual feedback, and develop hypothesis-driven 30/60/90-day plans. |
+| Backend and portfolio | Keep the original CSV entry points and add linked records for applications, people, interview loops, stories and supporting evidence. Review mature cohorts and test a single authoritative backend through staged acceptance. |
+| Communication | Use candidate-approved writing samples and audience-specific guidance. Preserve factual claims and the candidate's own voice. |
 
-## Features
+## Implementation status
 
-- Relationship-led search with configurable 40/40/20 effort allocation.
-- Employer signals, leadership classification, separate qualification and competitive scoring.
-- Evidence-based resume tailoring, authentic communication, interview preparation and debriefing.
-- Recruitment monitoring, single-writer governance, weekly performance reviews and structured data migration.
-- Optional cybersecurity specialization.
+- **Included** — Project instructions, modular playbook, onboarding checklist, blank tracker templates, an optional migration runbook and locator template, scheduler prompts, and the local interview capture form. The form accepts text and exports JSON.
+- **Requires your setup** — Project Sources, a private tracker, candidate records, and any Gmail, calendar, Drive or Sheets connections or schedules. The ZIP is a manual setup kit. Connector and scheduling availability depend on your account.
+- **Backend milestone** — The reference implementation completed technical staging validation of native Google Sheets, including synthetic sandbox writes and rollback. The project source documents independent-conversation acceptance and authoritative cutover as separate gates. This export ships no deployed backend or scheduled jobs. Automated production writes require separate acceptance and explicit authorization.
 
-## Requirements and limitations
-
-A browser is sufficient for the local interview tool. ChatGPT project, scheduling and connector availability depend on the user's account. A spreadsheet or equivalent private backend is required for tracking. This repository is a framework and configuration kit, not a standalone automated recruiting service or native ChatGPT project import. No credentials, live integrations or scheduled tasks are installed. No automated outreach or applications are authorized. Interview capture does not record or transcribe audio.
-
-## Privacy and contribution
-
-Read [SECURITY.md](SECURITY.md) before entering any personal information. Keep populated files outside this repository. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md). No software license has been selected; the repository owner should choose one before public distribution if reuse permissions are intended.
+See [SECURITY.md](SECURITY.md) before adding records and [CHANGELOG.md](CHANGELOG.md) for release history. The [v3.0 branch](https://github.com/Snackerdoodle/executive-career-framework/tree/legacy/v3.0) is deprecated and retained for reference, including its original PDF onboarding guide. See [CONTRIBUTING.md](CONTRIBUTING.md). Reuse terms remain unspecified pending a repository license.

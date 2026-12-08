@@ -1,14 +1,18 @@
-# Onboarding | Executive Career & Opportunity Development System v3.0
-1. Create a new private ChatGPT project. Paste Project_Instructions.txt into project instructions.
-2. Complete Candidate_Profile.md privately; upload it and approved career evidence and resume masters. Ask ChatGPT to identify gaps and build role-specific masters; approve before use.
-3. Read Operating_Playbook.md. Set target roles, hard gates, scoring preferences and weekly activity targets.
-4. Import Tracker_CSV files into a new private spreadsheet using Tracker_Setup.md. Designate it canonical. Keep backups and use stable IDs.
-5. Optionally connect a dedicated recruitment mailbox, spreadsheet and calendar using your own account. Verify identity and permissions. Never share credentials. If connectors are unavailable, use manual exports and updates.
-6. Configure Automation_Prompts.md individually if scheduling is supported. Test each in read-only mode; authorize monitor writes only after confirming deduplication and destination. No schedules are installed by this package.
-7. Run first discovery: “Find current roles matching my approved profile, verify hard gates, score independently and reconcile against my tracker.” Review results and approve actions.
-8. Open Interview_Capture.html locally for notes or transcript import; export JSON and review before uploading to your private project. It does not record audio or transcribe.
-9. Run weekly review and adjust only with approval. Share only the clean starter package, never your populated copy.
+# Onboarding for v3.1.1
 
-Acceptance checks: candidate profile complete; masters approved; tracker IDs unique; no orphan links; test duplicate email does not duplicate events; wrong account stops processing; discovery cannot write; no unauthorized outbound messages; backup can be restored; interview JSON reviewed.
+1. Create a private ChatGPT Project. Paste Project_Instructions.txt into its settings and upload Operating_Playbook.md as a persistent Project Source.
+2. Complete Candidate_Profile.md privately. Add approved career history, evidence and role-specific resume masters. Set role scope, hard gates, compensation, weekly targets and scoring preferences. Approve facts and master versions before tailoring.
+3. Open a fresh chat in the same project. Ask it to find M03 and M06 in the playbook, list the six relationship weights and describe how it verifies interview participants and prepares a loop brief. Confirm it can do this without chat attachments.
+4. Choose a canonical private tracker. Follow Tracker_Setup.md for blank CSV setup or a staged migration. If using connectors, verify the intended account and effective permissions. Start with manual writes.
+5. Run a first discovery request: “Find current roles matching my approved profile. Verify the original posting and hard gates. Evaluate qualification, competitive fit and strategic alignment separately. Reconcile against my tracker and recommend next actions.” Review the output before approving changes.
+6. Add professional contacts only if needed. Work from an authorized connections export, keep the original private and use M03 to resolve identities, exclusions and unknown scores.
+7. For a confirmed interview, use M06 and open Interview_Capture.html locally for notes or consented text transcripts. Export JSON before closing. Review the contents before uploading them privately.
+8. Follow Automation_Prompts.md if scheduling is supported. Test each recipe in read-only mode, with a test mailbox or synthetic messages wherever feasible. Keep production writes manual until the separate write gate passes.
+9. Run a weekly review against verified stages and mature cohorts. Share only clean starter files.
 
-Scope: portable reconstruction of the v3.0 framework, not a native project clone. CSV schema and prompts require configuration; live integrations and browser frontend have not been end-to-end tested. No personal records are included.
+## Setup acceptance
+
+- Candidate profile and masters approved. Playbook discoverable from a fresh conversation.
+- Tracker IDs unique, linked records resolve, backups can be restored, and excluded contacts are filtered before recommendations.
+- A duplicate message yields one proposed event. A wrong account stops processing. Read-only jobs cannot commit changes.
+- Interview JSON reviewed. External messages, applications and master changes require approval.

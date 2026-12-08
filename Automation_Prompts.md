@@ -1,16 +1,11 @@
-# Automation recipes (configure manually)
-All jobs must verify available permissions and candidate settings; stop and report on mismatch. No external outreach or submissions. Only monitor may write automatically, after explicit authorization. If unavailable, produce proposed changes for manual review.
-## 1 Daily discovery — 07:00 local
-Read candidate profile and tracker; find current original employer postings, verify gates, score fit and competitive priority independently, exclude duplicates and previously applied roles, return links, dates, salary, gaps and recommended master. Read-only.
-## 2 Recruitment monitor — hourly
-Verify dedicated mailbox identity and canonical tracker. Read recruitment messages only since last successful checkpoint with overlap. Deduplicate by message/event ID; match employer/requisition conservatively; append verified events and evidence, update derived status only if unambiguous; flag conflicts and unmatched messages. Advance checkpoint only after confirmed writes. Never send mail.
-## 3 Employer signals — weekly
-Research target employers for dated public business/hiring signals, distinguish inference, propose employer/signal records and actions. Read-only.
-## 4 Relationship review — weekly
-Review due follow-ups and referral paths, suggest personalized actions and drafts, respect consent and opt-outs. Read-only.
-## 5 Interview readiness — daily
-Find upcoming interviews in authorized calendar or tracker; within three days refresh public employer and participant research, prepare evidence-backed questions and talking points. Read-only.
-## 6 Weekly operating review — Monday
-Compute activity and mature-cohort conversion by channel and role; separate pending outcomes, compare targets, propose one experiment and adjustments. Read-only.
-## 7 Data quality review — weekly
-Check duplicate IDs, orphan links, missing evidence, stale opportunities, conflicting events and backup status; report proposed repairs, never delete or overwrite. Read-only.
+# Optional automation recipes
+
+Configure schedules manually in your local timezone. Verify persistent project instructions, account identity, permissions and intended destination before access. Start dry-run and report proposed changes. Production writes require M07 P3 acceptance and explicit authorization. Never send mail, apply or modify schedules as part of a run.
+
+1. **Daily discovery**. Verify original listings, compare role scope and hard gates with the approved profile, assess qualification, competitive fit and strategic alignment, and reconcile duplicates and prior applications. Include links, date, compensation, gaps and recommended master. Read-only.
+2. **Hourly recruitment monitoring**. Check only the dedicated authorized mailbox. Review recruitment messages from the last successful checkpoint with overlap. Match requisitions conservatively, deduplicate source event IDs, and propose verified events and derived stages. Flag unmatched or conflicting messages. In a separately approved writer, advance the production checkpoint only after verified persistence and preserve a retryable state on error.
+3. **Weekly employer signals**. Research dated public evidence on target employers. Distinguish facts from hiring hypotheses. Propose dossier updates and research actions. Read-only.
+4. **Weekly relationship review**. Apply exclusions and consent rules. Surface due follow-ups and verified introduction paths. Draft candidate-reviewed outreach. Read-only.
+5. **Daily interview readiness**. Identify confirmed interviews from the authorized calendar or tracker and refresh briefs about 24 hours beforehand. Verify participants and note uncertainty. Read-only.
+6. **Weekly portfolio review**. Compare mature cohorts with denominators by channel, role and age. Keep pending stages separate. Propose one experiment or adjustment for review. Read-only.
+7. **Weekly data quality**. Check duplicate keys, orphan links, stale opportunities, conflicting events, missing evidence and backup status. Propose repairs for review. Read-only.

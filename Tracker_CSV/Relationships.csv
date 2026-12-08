@@ -1,1 +1,1 @@
-relationship_id,employer_id,name,role,public_source,consent_status,strength,last_contact,next_action,due_date
+relationship_id,employer_id,name,role,public_source,consent_status,strength,last_contact,next_action,due_date,person_id,excluded,verified_strength,hiring_influence,professional_alignment,introduction_potential,opportunity_relevance,recency,complete_score,confidence,source_id
