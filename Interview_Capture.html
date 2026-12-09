@@ -1,1 +1,112 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Interview capture</title><style>body{font:16px system-ui;max-width:760px;margin:40px auto;padding:20px}label{display:block;margin:16px 0}input,textarea{display:block;width:100%;padding:8px;box-sizing:border-box}textarea{height:100px}button{padding:10px}</style><h1>Interview capture</h1><p>Local notes only. Obtain consent before recording or importing transcripts. Nothing is uploaded. Export before closing.</p><form id="f"><label>Opportunity ID<input name="opportunity"></label><label>Date<input type="date" name="date"></label><label>Participants<input name="participants"></label><label>Live notes<textarea name="notes"></textarea></label><label>Transcript (paste or import text)<textarea name="transcript" id="t"></textarea></label><input type="file" id="file" accept=".txt,.md"><label>Commitments and follow-ups<textarea name="actions"></textarea></label><button type="submit">Export JSON</button></form><script>document.getElementById('file').onchange=async e=>{if(e.target.files[0])document.getElementById('t').value=await e.target.files[0].text()};document.getElementById('f').onsubmit=e=>{e.preventDefault();let u=URL.createObjectURL(new Blob([JSON.stringify(Object.fromEntries(new FormData(e.target)),null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='interview-notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}</script></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview capture</title>
+<style>
+body { font: 1rem system-ui; max-width: 75rem; margin: 2rem auto; padding: 0 1rem; }
+main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem; }
+label { display: block; margin: 1rem 0; }
+input, textarea { display: block; width: 100%; box-sizing: border-box; padding: .5rem; font: inherit; }
+button { padding: .5rem .75rem; font: inherit; }
+article { border-top: 1px solid #888; overflow-wrap: anywhere; }
+@media (max-width: 720px) { main { grid-template-columns: 1fr; } }
+</style>
+<h1>Interview capture</h1>
+<p>Keep notes and STAR cues in this tab. Export your notes before closing. Obtain appropriate consent before using transcripts.</p>
+<main>
+  <form id="notes">
+    <label>Opportunity ID<input name="opportunity"></label>
+    <label>Date<input type="date" name="date"></label>
+    <label>Participants<input name="participants"></label>
+    <label>Live notes<textarea name="notes" rows="5"></textarea></label>
+    <label>Transcript<textarea name="transcript" id="transcript" rows="5"></textarea></label>
+    <label>Import transcript text<input type="file" id="transcript-file" accept=".txt,.md"></label>
+    <p id="transcript-status" role="status"></p>
+    <label>Commitments and follow-ups<textarea name="actions" rows="5"></textarea></label>
+    <button type="submit">Export notes JSON</button>
+  </form>
+  <section aria-labelledby="cue-heading">
+    <h2 id="cue-heading">STAR reference</h2>
+    <label>Load a reviewed cue package<input type="file" id="cue-file" accept=".json,application/json"></label>
+    <button type="button" id="clear-cues">Clear cues</button>
+    <p id="cue-status" role="status"></p>
+    <div id="stories"></div>
+  </section>
+</main>
+<script>
+const notes = document.querySelector('#notes');
+const transcriptFile = document.querySelector('#transcript-file');
+const transcriptStatus = document.querySelector('#transcript-status');
+const cueFile = document.querySelector('#cue-file');
+const cueStatus = document.querySelector('#cue-status');
+const storyList = document.querySelector('#stories');
+const cueFields = ['situation', 'task', 'action', 'result'];
+
+transcriptFile.addEventListener('change', async () => {
+  const file = transcriptFile.files[0];
+  if (!file) return;
+  try {
+    const transcript = await file.text();
+    if (transcriptFile.files[0] !== file) return;
+    document.querySelector('#transcript').value = transcript;
+    transcriptStatus.textContent = 'Transcript loaded.';
+  } catch {
+    if (transcriptFile.files[0] === file) transcriptStatus.textContent = 'Could not read the transcript.';
+  }
+});
+
+function renderStory(story) {
+  const article = document.createElement('article');
+  const title = document.createElement('h3');
+  title.textContent = story.title;
+  article.append(title);
+  for (const field of cueFields) {
+    const paragraph = document.createElement('p');
+    const label = document.createElement('strong');
+    label.textContent = field[0].toUpperCase() + field.slice(1) + ': ';
+    paragraph.append(label, story[field]);
+    article.append(paragraph);
+  }
+  return article;
+}
+
+cueFile.addEventListener('change', async () => {
+  const file = cueFile.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (cueFile.files[0] !== file) return;
+    const fields = ['title', ...cueFields];
+    if (data?.version !== 1 || !Array.isArray(data.stories) || !data.stories.length ||
+        !data.stories.every(story => story && fields.every(field =>
+          typeof story[field] === 'string' && story[field].trim()))) {
+      throw new Error('Invalid cue package');
+    }
+    storyList.replaceChildren(...data.stories.map(renderStory));
+    cueStatus.textContent = data.stories.length + ' stories loaded.';
+  } catch {
+    if (cueFile.files[0] !== file) return;
+    cueStatus.textContent = 'Could not load cues. Choose a version 1 STAR cue JSON file.';
+    cueFile.value = '';
+  }
+});
+
+document.querySelector('#clear-cues').addEventListener('click', () => {
+  cueFile.value = '';
+  storyList.replaceChildren();
+  cueStatus.textContent = 'Cues cleared.';
+});
+
+notes.addEventListener('submit', event => {
+  event.preventDefault();
+  const json = JSON.stringify(Object.fromEntries(new FormData(notes)), null, 2);
+  const url = URL.createObjectURL(new Blob([json], {type: 'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'interview-notes.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script>
+</html>

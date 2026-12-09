@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.0 — Employer and interview intelligence
+
+- Adds a browser-local prompt launcher and public playbook for interview preparation, executive discussion, STAR selection, mock interviews, refresh, debrief and 30/60/90-day planning.
+- Adds local STAR cue JSON import and display to the public interview capture form. Retains the notes export fields.
+- Updates onboarding and records the reference backend cutover and separate automation acceptance. Tracker headers and backend schema are unchanged.
+
 ## 3.1.1 — Modular public framework
 
 - Splits project instructions from nine operating modules and adds fresh-conversation setup verification.

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview launcher</title>
+<style>
+body { font: 1rem system-ui; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+label { display: block; margin: 1rem 0; }
+input, select, textarea { display: block; width: 100%; box-sizing: border-box; padding: .5rem; font: inherit; }
+button { padding: .5rem .75rem; font: inherit; }
+</style>
+<h1>Interview launcher</h1>
+<p>Build a prompt locally and paste it into your private project.</p>
+<form id="launcher">
+  <label>Workflow
+    <select name="workflow">
+      <option>Prep me for</option><option>Brief me on</option><option>STAR me for</option>
+      <option>Challenge me for</option><option>Executive discussion for</option>
+      <option>Refresh</option><option>Debrief</option><option>First 90 days at</option>
+    </select>
+  </label>
+  <label>Employer, role, opportunity ID, job URL, or participant
+    <input name="target" required>
+  </label>
+  <label>Stage or additional context <textarea name="context" rows="3"></textarea></label>
+  <label><input name="cues" type="checkbox" style="display:inline;width:auto"> Request a STAR cue package for the capture form</label>
+  <button type="submit">Build prompt</button>
+</form>
+<label>Prompt<textarea id="prompt" rows="8" readonly></textarea></label>
+<button id="copy" type="button" disabled>Copy prompt</button>
+<p id="status" role="status"></p>
+<script>
+const launcher = document.querySelector('#launcher');
+const promptOutput = document.querySelector('#prompt');
+const copyButton = document.querySelector('#copy');
+const status = document.querySelector('#status');
+
+launcher.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = new FormData(launcher);
+  const target = values.get('target').trim();
+  if (!target) {
+    promptOutput.value = '';
+    copyButton.disabled = true;
+    status.textContent = 'Enter an interview target.';
+    return;
+  }
+  const lines = [
+    values.get('workflow') + ' ' + target + '.',
+    'Use Interview_Intelligence.md and relevant operating modules from Project Sources.',
+    'Verify access, resolve the target, label evidence and gaps, and keep tracker access read-only.'
+  ];
+  const context = values.get('context').trim();
+  if (context) lines.push('Context: ' + context);
+  if (values.has('cues')) lines.push('Also provide the reviewed STAR cue JSON format from Interview_Intelligence.md for the public capture form.');
+  promptOutput.value = lines.join('\n');
+  copyButton.disabled = false;
+  status.textContent = 'Prompt ready.';
+});
+
+copyButton.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(promptOutput.value);
+    status.textContent = 'Prompt copied.';
+  } catch {
+    promptOutput.focus();
+    promptOutput.select();
+    status.textContent = 'Prompt selected. Use your system copy shortcut.';
+  }
+});
+</script>
+</html>
