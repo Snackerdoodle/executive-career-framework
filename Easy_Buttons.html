@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Easy Buttons | Executive Career Framework</title>
+<style>
+:root{color-scheme:light dark;font:16px system-ui;--line:#81858b;--accent:#4779bd}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:24px}
+h1{margin:0 0 .3rem}h2{font-size:1rem;margin:1.3rem 0 .6rem}
+p{line-height:1.5}small,.hint{opacity:.8}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}.group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button,input,textarea{font:inherit}button{padding:.65rem;border:1px solid var(--line);border-radius:7px;cursor:pointer;background:transparent;color:inherit;text-align:left}
+button[aria-pressed=true]{border:2px solid var(--accent);padding:calc(.65rem - 1px);font-weight:650}button:disabled{opacity:.45;cursor:default}
+label{display:block;margin:.9rem 0 .35rem;font-weight:600}input,textarea{width:100%;padding:.65rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}
+textarea{resize:vertical}#copy{width:100%;text-align:center;font-weight:600}aside{border:1px solid var(--line);border-radius:10px;padding:16px;align-self:start}#status{min-height:1.5em}
+@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:16px}}
+</style></head>
+<body><main><h1>Easy Buttons</h1><p>Executive Career Framework · Optional local prompt launcher. Select a workflow, add a target or context, copy the prompt into your private ChatGPT Project.</p>
+<p class="hint">No account connection, network requests, automatic execution or local storage. Prompts follow your own installed governance. Keep private context out of public repositories.</p>
+<div class="layout"><section aria-label="Workflows" id="buttons"></section>
+<aside><h2 id="selection">Choose a workflow</h2><p id="route" class="hint"></p>
+<label for="target">Target / role / person / opportunity / URL</label><input id="target" autocomplete="off" placeholder="Optional for general discovery and review">
+<label for="context">Additional context (optional)</label><textarea id="context" rows="3" autocomplete="off"></textarea>
+<label for="prompt">Copy-ready prompt</label><textarea id="prompt" rows="14" readonly></textarea>
+<button id="copy" type="button" disabled>Copy prompt</button><p id="status" role="status"></p>
+<p class="hint">For capture-form STAR cue JSON or detailed interview options, use the existing Interview Launcher.</p></aside></div>
+<p><a href="Easy_Buttons.md">Command catalog</a> · <a href="Easy_Buttons_Setup.md">Pinned-chat setup</a> · <a href="Interview_Launcher.html">Interview launcher</a></p>
+</main><script src="Easy_Buttons_Catalog.js"></script><script>
+'use strict';
+const catalog=window.EASY_BUTTONS_CATALOG;
+const el=id=>document.getElementById(id);
+let selected=null;
+function renderPrompt(){
+  if(!selected)return;
+  const target=el('target').value.trim(),context=el('context').value.trim();
+  const missing=selected.target==='required'&&!target;
+  const parts=[selected.prompt];
+  if(target)parts.push('Target: '+target);
+  if(context)parts.push('Context: '+context);
+  parts.push(catalog.guard);
+  el('prompt').value=missing?'':parts.join('\n\n');
+  el('copy').disabled=missing;
+  el('status').textContent=missing?'Enter a target for this workflow.':'Prompt ready.';
+  el('target').required=selected.target==='required';
+}
+function select(command){
+  selected=command;
+  for(const b of document.querySelectorAll('[data-command]'))b.setAttribute('aria-pressed',String(b.dataset.command===command.id));
+  el('selection').textContent=command.label;
+  el('route').textContent='Modules: '+command.modules+' · Target '+command.target;
+  renderPrompt();
+}
+if(!catalog||!Array.isArray(catalog.groups)){el('status').textContent='Catalog missing. Keep Easy_Buttons_Catalog.js beside this HTML file.';}
+else{
+  for(const group of catalog.groups){
+    const heading=document.createElement('h2');heading.textContent=group.name;el('buttons').append(heading);
+    const row=document.createElement('div');row.className='group';
+    for(const command of group.commands.filter(c=>c.status==='active')){
+      const b=document.createElement('button');b.type='button';b.textContent=command.label;b.dataset.command=command.id;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>select(command));row.append(b);
+    }
+    el('buttons').append(row);
+  }
+  const first=catalog.groups.flatMap(g=>g.commands).find(c=>c.status==='active');if(first)select(first);
+}
+el('target').addEventListener('input',renderPrompt);el('context').addEventListener('input',renderPrompt);
+el('copy').addEventListener('click',async()=>{
+  if(el('copy').disabled||!el('prompt').value)return;
+  try{await navigator.clipboard.writeText(el('prompt').value);el('status').textContent='Prompt copied. Paste into your private Project.';}
+  catch{el('prompt').focus();el('prompt').select();el('status').textContent='Prompt selected. Use your system copy shortcut.';}
+});
+</script></body></html>
