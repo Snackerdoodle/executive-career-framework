@@ -8,3 +8,7 @@
 6. Add authorized professional contacts only when needed. Verify exclusions, identities and unknown scores through M03. Open [Interview_Launcher.html](Interview_Launcher.html) locally to generate prep prompts. Load reviewed cue JSON into [Interview_Capture.html](Interview_Capture.html) alongside typed notes or consented transcript text. Export notes before closing and review them privately.
 7. In an explicitly approved isolated private store, exercise the [acceptance protocol](PIP_Acceptance.md) with synthetic data. Verify full-content retrieval, repeat handling, lineage, contradictory evidence, readback and failed-write recovery. Record capability results and historical gaps separately.
 8. If scheduling is supported, try [Automation_Prompts.md](Automation_Prompts.md) in read-only mode. Require separate P3 acceptance and approval before automated production or checkpoint writes. Review verified stages and mature cohorts weekly.
+
+## Optional: Easy Buttons
+
+Follow [Easy_Buttons_Setup.md](Easy_Buttons_Setup.md) to install the [command catalog](Easy_Buttons.md) as a Project Source and initialize a dedicated launcher conversation. Pin it if your ChatGPT interface supports pinning. Alternatively, open [Easy_Buttons.html](Easy_Buttons.html) locally with `Easy_Buttons_Catalog.js` beside it. Select a command, enter a target when required, and copy the prompt into your private Project. The launcher does not execute commands or grant additional authority.
