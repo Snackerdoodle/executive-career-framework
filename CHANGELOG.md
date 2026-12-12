@@ -2,6 +2,8 @@
 
 ## 3.4.1 — Capture boundary and operational acceptance
 
+- Adds the optional Easy Buttons convenience layer: 18 generic commands, stable command IDs and deprecation status, a browser-local prompt dashboard, pinned-conversation setup and onboarding links. No schema, authorization or automation changes; existing interview launcher remains available.
+
 - Defines custody for generated, supplied and authorized captured work. Distinguishes firsthand activity reports, exact originals, out-of-custody material, pending ingestion or events, historical gaps, and actual persistence or retrieval failures.
 - Allows documented historical recovery exceptions after reasonable recovery attempts and verification of surviving evidence. Carries forward valid independent results and rechecks affected criteria. Reports interactive operational capability separately from historical completeness.
 - Updates public project instructions, onboarding, locator, interview routing and acceptance fixtures. The underlying schema remains v3.4. P3 approval remains separate.
