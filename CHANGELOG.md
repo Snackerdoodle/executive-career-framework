@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.4.1 — Capture boundary and operational acceptance
+
+- Defines custody for generated, supplied and authorized captured work. Distinguishes firsthand activity reports, exact originals, out-of-custody material, pending ingestion or events, historical gaps, and actual persistence or retrieval failures.
+- Allows documented historical recovery exceptions after reasonable recovery attempts and verification of surviving evidence. Carries forward valid independent results and rechecks affected criteria. Reports interactive operational capability separately from historical completeness.
+- Updates public project instructions, onboarding, locator, interview routing and acceptance fixtures. The underlying schema remains v3.4. P3 approval remains separate.
+
+## 3.4 — Persistent intelligence and provenance
+
+- Adds the Resolve through Report workflow for full-content retrieval, private retention, registration and readback.
+- Adds nine blank registry tables for artifact identity, version lineage, entity links, claims and source edges, executions, composition, recovery and controls.
+- Adds independent discovery and contradiction handling, a count-based composition meter, and recovery of exact originals with labeled extracts and reconstructions.
+- Documents single-writer coordination, duplicate and uncertain-write recovery, and independent acceptance in a private sandbox.
+
 ## 3.2.0 — Employer and interview intelligence
 
 - Adds a browser-local prompt launcher and public playbook for interview preparation, executive discussion, STAR selection, mock interviews, refresh, debrief and 30/60/90-day planning.

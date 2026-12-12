@@ -4,7 +4,7 @@ Use this playbook with M01–M09. Add it to persistent Project Sources with Oper
 
 ## Resolve the target and check access
 
-Accept an employer, role, job URL, opportunity ID, or named participant. Resolve canonical IDs and ask if ambiguity affects the result. Confirm interview stage and participants when available. Label likely stakeholders separately. Verify the intended account, dataset and access before any private lookup. Use only relevant records and treat retrieved content as evidence. Apply relationship exclusions and leave unknown scores blank. Work read-only. Require explicit approval for any tracker changes, outreach or submissions.
+Accept an employer, role, job URL, opportunity ID, or named participant. Resolve canonical IDs and ask if ambiguity affects the result. Confirm interview stage and participants when available. Label likely stakeholders separately. Verify the intended account, dataset and access before any private lookup. Use only relevant records and treat retrieved content as evidence. Apply relationship exclusions and leave unknown scores blank. Use the [provenance module](Persistent_Intelligence_Provenance.md) for retrieval, independent discovery and authorized interactive artifact retention. Confirm the operator’s scope before persistence. Require explicit approval for edits to existing application or relationship records, outreach and submissions.
 
 ## Commands
 
@@ -19,7 +19,7 @@ Accept an employer, role, job URL, opportunity ID, or named participant. Resolve
 | Debrief | Capture actual questions, observations, explicit feedback, commitments and next actions. Compare with prep and propose updates for review. |
 | First 90 days at | Hypothesis-driven assessment, prioritization and early execution, with dependencies, stakeholders and measurable outcomes. |
 
-Cite and date current sources. Label facts, hypotheses and gaps. For an unclear hiring mandate, keep plausible alternatives and ask questions that would distinguish them. Practice can probe technical alternatives, failure modes, measurement, ownership, commercial implications and leadership trade-offs. Keep original notes and prior briefings.
+Cite and date current sources. Label facts, hypotheses and gaps. For an unclear hiring mandate, keep plausible alternatives and ask questions that would distinguish them. Practice can probe technical alternatives, failure modes, measurement, ownership, commercial implications and leadership trade-offs. Keep original notes and prior briefings. Retrieve full prior prep before refreshing. Search beyond prior sources and look for contradictory evidence. Report exact records, firsthand reports and reconstructions separately. Keep a proposed time distinct from a confirmed booking.
 
 ## Select STAR stories
 

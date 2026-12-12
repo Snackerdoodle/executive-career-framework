@@ -2,7 +2,7 @@
 
 ## M01 — Career evidence and resumes
 
-Record source, date, evidence ID, mandate, action, ownership, implementation, measured outcome and measurement method. Separate personal execution, domain ownership, people management, oversight and advice. Distinguish compliance implementation from risk ownership, estimates from measured outcomes, and patents from applications and contributions. Maintain approved masters for different scopes. Director narratives emphasize engineering strategy, architecture, execution and team development. Executive narratives emphasize enterprise investment, risk, business enablement and leadership development while preserving technical depth. Tailor a derivative against verified job requirements. Use single-column ATS-readable formatting, inspect rendered pages and searchable PDF text, and deliver editable Word when appropriate. Preserve actual submitted versions.
+Record source, date, evidence ID, mandate, action, ownership, implementation, measured outcome and measurement method. Separate personal execution, domain ownership, people management, oversight and advice. Distinguish compliance implementation from risk ownership, estimates from measured outcomes, and patents from applications and contributions. Maintain approved masters for different scopes. Director narratives emphasize engineering strategy, architecture, execution and team development. Executive narratives emphasize enterprise investment, risk, business enablement and leadership development while preserving technical depth. Tailor a derivative against verified job requirements. Order accomplishments by role relevance within reverse-chronological employment. Use single-column ATS-readable formatting, inspect rendered pages and searchable PDF text, and deliver editable Word when appropriate. Preserve actual submitted versions.
 
 ## M02 — Discovery, qualification and compensation
 
@@ -37,7 +37,7 @@ Maintain story IDs linked to evidence IDs, competencies, verified metrics and ac
 
 ## M07 — Backend and automation
 
-Follow Tracker_Setup.md and Backend_Migration.md. One system is authoritative at a time. Qualify account and destination, keep stable IDs and provenance, reconcile duplicates and conflicts, and verify changes by reading them back. Keep immutable baseline backups and version subsequent backups. Daily discovery, hourly recruitment monitoring and weekly reviews are optional recipes. Preserve existing schedules until their settings can be read and the owner authorizes changes. Read-only first. No autonomous outreach or applications.
+Follow [tracker setup](Tracker_Setup.md), [backend migration](Backend_Migration.md) and the [provenance module](Persistent_Intelligence_Provenance.md). Verify one authoritative backend, its exact account and owner-only destination, and independently verify any mailbox. Keep immutable baseline backups and version later snapshots. One authorized interactive writer preserves stable IDs and source history, reconciles uncertain writes and verifies rows and full content. Check [independent acceptance](PIP_Acceptance.md) before operational designation. Preserve existing schedules until verified and changes are authorized. Scheduled workflows start read-only, with P3 approval required for production or checkpoint writes. Draft outreach and track verified application events for review.
 
 ## M08 — Portfolio and feedback
 

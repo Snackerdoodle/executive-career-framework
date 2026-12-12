@@ -13,6 +13,11 @@ credentials*.json
 interview-notes*.json
 *.docx
 *.xlsx
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.eml
 *.pdf
 !docs/Onboarding_Guide.pdf
 .DS_Store

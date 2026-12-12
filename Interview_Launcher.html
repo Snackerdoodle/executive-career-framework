@@ -47,8 +47,8 @@ launcher.addEventListener('submit', event => {
   }
   const lines = [
     values.get('workflow') + ' ' + target + '.',
-    'Use Interview_Intelligence.md and relevant operating modules from Project Sources.',
-    'Verify access, resolve the target, label evidence and gaps, and keep tracker access read-only.'
+    'Use Interview_Intelligence.md, Persistent_Intelligence_Provenance.md and relevant modules from Project Sources.',
+    'Verify access and retrieve prior work. For research, seek independent and contradictory evidence. Label gaps and keep tracker access read-only.'
   ];
   const context = values.get('context').trim();
   if (context) lines.push('Context: ' + context);
